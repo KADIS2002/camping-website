@@ -3,6 +3,7 @@ import './globals.css';
 import { SiteHeader, SiteFooter } from '@/components/site';
 import { CartProvider } from '@/components/cart';
 import { BRAND_NAME } from '@/lib/brand';
+import { ToastProvider } from '@/components/toast';
 
 export const metadata: Metadata = {
   title: BRAND_NAME,
@@ -11,5 +12,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><CartProvider><SiteHeader />{children}<SiteFooter /></CartProvider></body></html>;
+  return <html lang="en"><body><ToastProvider><CartProvider><SiteHeader />{children}<SiteFooter /></CartProvider></ToastProvider></body></html>;
 }
